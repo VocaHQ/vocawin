@@ -106,6 +106,14 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
+    <svg class="sr-only" aria-hidden="true" focusable="false">
+      <symbol id="icon-mic" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+      <symbol id="icon-chip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+      <symbol id="icon-cursor" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 4h6M9 20h6M12 4v16"/></symbol>
+      <symbol id="icon-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5zM3 3l18 18"/></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM12 8v5M12 16h.01"/></symbol>
+    </svg>
+
     <header class="menu-bar" data-menu-bar>
       <a class="brand-link" href="#top" aria-label="VocaWin home">
         <img src="assets/brand/voca-logo.svg" alt="" width="32" height="32" />
@@ -126,8 +134,8 @@
 
       <nav id="site-navigation" class="site-nav" aria-label="Main navigation" data-navigation>
         <a href="#how">how it works</a>
+        <a href="#install">install</a>
         <a href="#privacy">privacy</a>
-        <a href="#family">family</a>
         <a href="#questions">questions</a>
         <a class="nav-cta" href="https://github.com/VocaHQ/vocawin/releases">download the beta</a>
       </nav>
@@ -205,7 +213,7 @@
 
         <div class="hero-copy">
           <img class="hero-mark" src="assets/brand/voca-mark.svg" alt="" width="66" height="78" />
-          <p class="eyebrow">private speech-to-text, for a Windows PC you own</p>
+          <p class="eyebrow">private speech-to-text for Windows</p>
           <h1 id="hero-title">vocawin</h1>
           <p class="hero-lede">voice typing that stays on this PC.</p>
           <div class="hero-actions">
@@ -217,51 +225,58 @@
               </svg>
               download the beta
             </a>
+            <a class="button button-secondary" href="#how">watch it work <span aria-hidden="true">↓</span></a>
           </div>
           <p class="hero-quiet">
-            <a href="https://github.com/VocaHQ/vocawin/issues">file an issue</a>
+            <a href="https://github.com/VocaHQ/vocawin/releases/tag/nightly">nightly from main</a>
             <span aria-hidden="true">·</span>
             <a href="https://github.com/VocaHQ/vocawin">source</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://github.com/VocaHQ/vocawin/releases/tag/nightly">nightly from main</a>
-          </p>
-          <p class="hero-note">
-            Beta. Unsigned. Windows will likely say the publisher is
-            unknown. More info, then Run anyway. Latest tagged build is
-            <a href="https://github.com/VocaHQ/vocawin/releases/tag/v0.2.1-beta">v0.2.1-beta</a>.
           </p>
           <ul class="hero-proof">
             <li>
               <img src="assets/art/windows-mark.svg" alt="" width="16" height="16" />
               Windows 10 / 11
             </li>
-            <li>
-              <img src="assets/art/pc.svg" alt="" width="20" height="18" />
-              this PC
+            <li>on-device</li>
+            <li>no account</li>
+            <li class="chip-beta">
+              unsigned beta ·
+              <a href="https://github.com/VocaHQ/vocawin/releases/tag/v0.2.1-beta">v0.2.1-beta</a>
             </li>
-            <li>on-device after download</li>
           </ul>
         </div>
 
-        <div class="hero-demo win-window reveal" aria-hidden="true">
-          <div class="win-bar">
-            <span>notes.txt - Notepad</span>
-            <div class="win-captions">
-              <i class="win-min"></i>
-              <i class="win-max"></i>
-              <i class="win-close"></i>
+        <div class="hero-demo-wrap reveal">
+          <div class="hero-demo win-window" data-demo data-phase="done" role="img" aria-label="Animated illustration: hold Right Alt, speak, and VocaWin types the sentence into Notepad.">
+            <div class="win-bar">
+              <span>notes.txt - Notepad</span>
+              <div class="win-captions">
+                <i class="win-min"></i>
+                <i class="win-max"></i>
+                <i class="win-close"></i>
+              </div>
+            </div>
+            <div class="notepad-stage">
+              <div class="notepad-menu">File&nbsp;&nbsp;Edit&nbsp;&nbsp;View</div>
+              <p>
+                <span class="typed-copy" data-demo-copy
+                  >Ship the notes after lunch and move the review to Thursday.</span
+                ><span class="text-caret"></span>
+              </p>
+            </div>
+            <div class="voca-pill" aria-hidden="true">
+              <kbd class="pill-key">Right Alt</kbd>
+              <span class="pill-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="pill-state" data-demo-state>text inserted</span>
+              <span class="pill-badge">this PC</span>
             </div>
           </div>
-          <div class="notepad-stage">
-            <div class="notepad-menu">File&nbsp;&nbsp;Edit&nbsp;&nbsp;View</div>
-            <p>
-              <span class="typed-copy" data-demo-copy
-                >Ship the notes after lunch and move the review to Thursday.</span
-              ><span class="text-caret"></span>
-            </p>
+          <div class="demo-foot">
+            <p class="demo-caption">Animated illustration, not a screenshot.</p>
+            <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle hidden>
+              <span class="motion-icon" aria-hidden="true"></span><span data-motion-label>Pause motion</span>
+            </button>
           </div>
-          <div class="window-caption">hold Right Alt. text appears at the cursor.</div>
-          <div class="local-sticker">transcribed on<br /><strong>this PC</strong></div>
         </div>
       </section>
 
@@ -276,213 +291,131 @@
         </div>
       </div>
 
-      <section class="family-banner" aria-labelledby="family-banner-title">
-        <div class="family-banner-inner reveal">
-          <p class="tiny-label" id="family-banner-title">part of vocahq.com</p>
-          <p>
-            VocaWin is the Windows project in the Voca family: free, open-source
-            speech-to-text for machines you already own.
-            <a href="https://vocahq.com/">See the full ecosystem on vocahq.com</a>.
-          </p>
-        </div>
-      </section>
-
-      <section class="story-shell" id="why" aria-labelledby="why-title">
-        <div class="section-heading reveal">
-          <span class="section-tag">what it is for</span>
-          <h2 id="why-title">speak into the window<br />you already have open.</h2>
-          <p>
-            The point is ordinary Windows work. Hold a hotkey, talk, and the
-            transcript is meant to land where the caret already is.
-          </p>
-        </div>
-
-        <article class="story-row reveal">
-          <div class="story-copy">
-            <div class="story-number">01</div>
-            <p class="tiny-label">the intended gesture</p>
-            <h3>text lands at the cursor.</h3>
-            <p>
-              VocaWin is a tray app for Windows 10 and 11. Hold the hotkey
-              (default: Right Alt), speak, and the app injects text through
-              SendInput. Browser, editor, chat, terminal: wherever Windows
-              will accept keystrokes.
-            </p>
-          </div>
-          <div class="story-visual" aria-hidden="true">
-            <div class="win-window insert-window">
-              <div class="win-bar compact">
-                <span>draft.md - Editor</span>
-                <div class="win-captions">
-                  <i class="win-min"></i>
-                  <i class="win-max"></i>
-                  <i class="win-close"></i>
-                </div>
-              </div>
-              <div class="note-page">
-                <span class="note-date">LOCAL · UNSAVED</span>
-                <p class="note-title">Standup notes</p>
-                <p>
-                  Ship the notes after lunch and move the review to
-                  <mark>Thursday.</mark><span class="text-caret"></span>
-                </p>
-              </div>
-            </div>
-            <div class="speech-chip">“move the review to Thursday”</div>
-          </div>
-        </article>
-
-        <article class="story-row story-row-reverse reveal">
-          <div class="story-copy">
-            <div class="story-number">02</div>
-            <p class="tiny-label">on this PC</p>
-            <h3>the model is meant to run here.</h3>
-            <p>
-              After you download a Whisper model, recording and speech-to-text
-              stay on this Windows machine. That is on-device processing, not a
-              Voca cloud. A network is needed for the first model download,
-              then dictation can work offline.
-            </p>
-            <ul class="clean-list">
-              <li><span>✓</span> microphone captures audio on this PC</li>
-              <li><span>✓</span> speech-to-text model runs locally</li>
-              <li><span>✓</span> no Voca account is required</li>
-            </ul>
-          </div>
-          <div class="story-visual route-visual" aria-hidden="true">
-            <div class="route-card">
-              <span class="route-icon">mic</span>
-              <strong>this PC</strong>
-              <small>WASAPI microphone</small>
-            </div>
-            <div class="route-line"><span>stays on this machine</span></div>
-            <div class="route-card">
-              <span class="route-icon">ggml</span>
-              <strong>local model</strong>
-              <small>speech-to-text on Windows</small>
-            </div>
-            <div class="route-line route-line-short"><span>transcript</span></div>
-            <div class="route-card">
-              <span class="route-icon">Aa</span>
-              <strong>your cursor</strong>
-              <small>SendInput into the focused field</small>
-            </div>
-            <div class="privacy-stamp">on-device<br />after download</div>
-          </div>
-        </article>
-
-        <article class="story-row reveal">
-          <div class="story-copy">
-            <div class="story-number">03</div>
-            <p class="tiny-label">the family</p>
-            <h3>Windows is one desk in a larger room.</h3>
-            <p>
-              VocaLinux, VocaMac, and VocaPhone already exist for other
-              machines. VocaGateway is optional self-hosted compute for those
-              clients. VocaWin does not offer a gateway mode today. The shared
-              home is
-              <a href="https://vocahq.com/">vocahq.com</a>.
-            </p>
-          </div>
-          <div class="story-visual" aria-hidden="true">
-            <div class="win-window family-mini">
-              <div class="win-bar compact">
-                <span>vocahq.com</span>
-                <div class="win-captions">
-                  <i class="win-min"></i>
-                  <i class="win-max"></i>
-                  <i class="win-close"></i>
-                </div>
-              </div>
-              <div class="family-mini-list">
-                <span>Linux · available</span>
-                <span>macOS · available</span>
-                <span>phone · android beta / ios testflight</span>
-                <span class="current">Windows · beta</span>
-                <span>gateway · beta</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </section>
-
       <section class="how-section dot-field" id="how" aria-labelledby="how-title">
         <div class="section-heading reveal">
           <span class="section-tag">how it works</span>
-          <h2 id="how-title">the path<br />on this PC.</h2>
-          <p>
-            This is the flow in the unsigned beta. Download a model once, hold
-            the hotkey, and text is meant to land at the caret. It is still
-            tester-only, not a store listing.
-          </p>
+          <h2 id="how-title">Hold. Speak. <em>Done.</em></h2>
         </div>
 
         <div class="steps-grid">
           <article class="step-card reveal">
-            <div class="step-topline"><span>1</span><b>once</b></div>
-            <div class="step-art" aria-hidden="true">
-              <div class="model-download-card">
-                <div class="model-file-icon">W</div>
-                <div>
-                  <strong>tiny.en</strong>
-                  <small>first model · ~75 MB</small>
-                </div>
-                <div class="model-progress"><i></i></div>
-                <span>needs a network this once</span>
-              </div>
+            <div class="step-topline"><span>1</span><b>hold</b></div>
+            <div class="step-art step-art-key" data-animate aria-hidden="true">
+              <kbd class="big-key">Right Alt</kbd>
+              <small>or double-tap to toggle</small>
             </div>
-            <h3>download a model</h3>
-            <p>
-              A Whisper model is meant to live in a local VocaWin folder on
-              this PC. After that file is on disk, transcription does not
-              need the internet.
-            </p>
+            <h3>Hold Right Alt.</h3>
+            <p>Change the hotkey any time in Settings.</p>
           </article>
 
           <article class="step-card featured-step reveal">
             <div class="step-topline"><span>2</span><b>speak</b></div>
-            <div class="step-art" aria-hidden="true">
-              <div class="hotkey-chip">
-                <kbd>Right Alt</kbd>
-                <small>default · push to talk</small>
-              </div>
+            <div class="step-art step-art-wave" data-animate aria-hidden="true">
+              <span class="listen-label"><span class="status-dot"></span> listening</span>
+              <span class="big-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="listen-foot">local model · this PC</span>
             </div>
-            <h3>hold and talk</h3>
-            <p>
-              Hold Right Alt to record, or use the double-tap toggle. The tray
-              icon shows idle, recording, and processing.
-            </p>
+            <h3>Talk normally.</h3>
+            <p>A local speech-to-text model listens. No Voca cloud.</p>
           </article>
 
           <article class="step-card reveal">
-            <div class="step-topline"><span>3</span><b>keep typing</b></div>
-            <div class="step-art" aria-hidden="true">
-              <div class="text-page">
-                <i></i><i></i><i></i><i></i>
-                <span>Aa</span>
-              </div>
-              <div class="check-sticker">at the caret</div>
+            <div class="step-topline"><span>3</span><b>done</b></div>
+            <div class="step-art step-art-type" data-animate aria-hidden="true">
+              <span class="type-tabs"><b>draft.md</b><span>chat</span><span>browser</span></span>
+              <span class="type-line"><span class="type-text">move the review to Thursday</span><span class="text-caret"></span></span>
             </div>
-            <h3>text is injected</h3>
-            <p>
-              The transcript is meant to appear in the focused field. Elevated
-              admin windows may refuse SendInput. That limitation is real in
-              this beta.
-            </p>
+            <h3>Text lands at the caret.</h3>
+            <p>In whatever window has focus. Elevated admin windows may refuse it.</p>
           </article>
         </div>
+      </section>
 
-        <p class="platform-honesty reveal">
-          <span>honest status:</span> GitHub Releases has an unsigned NSIS
-          current-user <code>setup.exe</code>. Windows will
-          likely say the publisher is unknown. That is SmartScreen. More info,
-          then Run anyway. There is no Microsoft Store listing and no
-          auto-update.
-          <a href="https://github.com/VocaHQ/vocawin/blob/main/docs/setup.md">Read the setup guide</a>
-          first, and
-          <a href="https://github.com/VocaHQ/vocawin/issues">file an issue</a>
-          if something breaks.
-        </p>
+      <section class="install-section" id="install" aria-labelledby="install-title">
+        <div class="section-heading reveal">
+          <span class="section-tag">install</span>
+          <h2 id="install-title">three clicks,<br />one warning.</h2>
+          <p>The beta is unsigned, so SmartScreen will say the publisher is unknown. That's expected.</p>
+        </div>
+
+        <ol class="install-frames reveal" data-install-frames>
+          <li class="install-frame" data-frame="1">
+            <div class="win-window frame-window" aria-hidden="true">
+              <div class="win-bar compact">
+                <span>GitHub Releases</span>
+                <div class="win-captions"><i class="win-min"></i><i class="win-max"></i><i class="win-close"></i></div>
+              </div>
+              <div class="frame-body frame-release">
+                <span class="release-tag">v0.2.1-beta · Latest</span>
+                <span class="release-file"><b>VocaWin_0.2.1-beta_x64-setup.exe</b><i class="frame-click"></i></span>
+              </div>
+            </div>
+            <p><b>1.</b> Download the setup file.</p>
+          </li>
+          <li class="install-frame" data-frame="2">
+            <div class="win-window frame-window smartscreen" aria-hidden="true">
+              <div class="frame-body">
+                <strong>Windows protected your PC</strong>
+                <span class="ss-lines"><i></i><i></i></span>
+                <span class="ss-link">More info<i class="frame-click"></i></span>
+                <span class="ss-button">Don't run</span>
+              </div>
+            </div>
+            <p><b>2.</b> SmartScreen warns. Click More info.</p>
+          </li>
+          <li class="install-frame" data-frame="3">
+            <div class="win-window frame-window smartscreen" aria-hidden="true">
+              <div class="frame-body">
+                <strong>Windows protected your PC</strong>
+                <span class="ss-meta">Publisher: Unknown publisher</span>
+                <span class="ss-buttons"><span class="ss-button ss-run">Run anyway<i class="frame-click"></i></span><span class="ss-button">Don't run</span></span>
+              </div>
+            </div>
+            <p><b>3.</b> More info, then Run anyway.</p>
+          </li>
+        </ol>
+
+        <div class="install-grid">
+          <div class="install-card reveal">
+            <ul class="install-facts">
+              <li><b>Status</b><span>Beta. Unsigned.</span></li>
+              <li><b>Tagged</b><span><a href="https://github.com/VocaHQ/vocawin/releases/tag/v0.2.1-beta">v0.2.1-beta</a></span></li>
+              <li><b>Files</b><span>NSIS current-user setup.exe</span></li>
+              <li><b>Needs</b><span>Windows 10 version 1809+ or Windows 11</span></li>
+              <li><b>License</b><span>AGPL-3.0-or-later</span></li>
+            </ul>
+            <div class="install-actions">
+              <a class="button button-primary" href="https://github.com/VocaHQ/vocawin/releases">
+                download the beta <span aria-hidden="true">↗</span>
+              </a>
+              <a class="button button-secondary" href="https://github.com/VocaHQ/vocawin/blob/main/docs/setup.md">
+                setup guide <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p class="status-quiet">
+              <a href="https://github.com/VocaHQ/vocawin/releases/tag/nightly">nightly from main</a>
+              ·
+              <a href="https://github.com/VocaHQ/vocawin/issues">file an issue</a>
+              ·
+              <a href="https://github.com/VocaHQ/vocawin">source</a>
+            </p>
+          </div>
+
+          <div class="limits-card reveal">
+            <p class="tiny-label">what we will not hide</p>
+            <ul class="limit-chips">
+              <li>first model download needs a network</li>
+              <li>elevated windows may block text</li>
+              <li>unknown-publisher warning</li>
+              <li>no auto-update</li>
+              <li>languages follow the model</li>
+            </ul>
+            <p class="platform-honesty">
+              <span>honest status:</span> GitHub Releases has an unsigned NSIS
+              current-user <code>setup.exe</code>. No Microsoft Store listing.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section class="privacy-section" id="privacy" aria-labelledby="privacy-title">
@@ -495,339 +428,111 @@
               <i class="win-close"></i>
             </div>
           </div>
-          <div class="privacy-grid">
+          <div class="privacy-body">
             <div class="privacy-copy">
-              <span class="section-tag">privacy is a route</span>
-              <h2 id="privacy-title">on this Windows PC.<br />not a Voca cloud.</h2>
-              <p>
-                The beta records with WASAPI on this machine and runs a local
-                speech-to-text model. That is on-device. It is not self-hosted
-                gateway mode, and it is not a hosted speech API.
-              </p>
-              <div class="gateway-paths">
-                <article class="gateway-path">
-                  <span>01</span>
-                  <div>
-                    <strong>this PC</strong>
-                    <p>
-                      Audio and the speech-to-text model stay on the Windows
-                      computer after the model download. Dictation can then
-                      work offline.
-                    </p>
-                  </div>
-                </article>
-                <article class="gateway-path">
-                  <span>02</span>
-                  <div>
-                    <strong>VocaGateway is family infrastructure</strong>
-                    <p>
-                      Other Voca apps can send audio to a gateway you run
-                      yourself. VocaWin does not expose that path today. A
-                      gateway is still not a Voca cloud.
-                    </p>
-                  </div>
-                </article>
-              </div>
+              <span class="section-tag">privacy</span>
+              <h2 id="privacy-title">on this PC.<br />not a Voca cloud.</h2>
+              <p>After the first model download, recording and speech-to-text stay on this Windows machine.</p>
             </div>
-            <aside class="privacy-facts">
-              <p><b>Recorded</b> on this PC’s microphone</p>
-              <p><b>Processed</b> by a local Whisper model</p>
-              <p><b>Network</b> for the first model download</p>
-              <p><b>Retained</b> the design is not to keep audio on disk</p>
-              <p><b>Account</b> none required</p>
-              <p>
-                <b>Website</b> this marketing page has no analytics tag or
-                tracker
-              </p>
-            </aside>
-          </div>
-        </div>
-      </section>
 
-      <section class="status-section" id="status" aria-labelledby="status-title">
-        <div class="section-heading reveal">
-          <span class="section-tag">availability</span>
-          <h2 id="status-title">an unsigned beta,<br />not a store listing.</h2>
-          <p>
-            You can install a tester build from GitHub Releases. It is
-            unsigned, not on the Microsoft Store, and not a stable public
-            release.
-          </p>
-        </div>
-        <div class="status-grid">
-          <article class="status-card reveal">
-            <p class="tiny-label">today</p>
-            <h3>Download the beta</h3>
-            <ul class="install-facts">
-              <li><b>Status</b><span>Beta. Unsigned.</span></li>
-              <li><b>Tagged</b><span><a href="https://github.com/VocaHQ/vocawin/releases/tag/v0.2.1-beta">v0.2.1-beta</a></span></li>
-              <li><b>Files</b><span>NSIS current-user setup.exe</span></li>
-              <li><b>Needs</b><span>Windows 10 version 1809+ or Windows 11</span></li>
-              <li><b>License</b><span>AGPL-3.0-or-later</span></li>
-              <li><b>Guide</b><span>docs/setup.md in the repo</span></li>
+            <div class="route-diagram" data-animate role="img" aria-label="Diagram: audio goes from the microphone to a local model to your cursor, all on this PC. Nothing goes to a Voca cloud.">
+              <div class="route-pc">
+                <span class="route-pc-label">this PC</span>
+                <div class="route-node"><svg width="26" height="26"><use href="#icon-mic"></use></svg><b>mic</b></div>
+                <div class="route-wire"><i></i></div>
+                <div class="route-node"><svg width="26" height="26"><use href="#icon-chip"></use></svg><b>local model</b></div>
+                <div class="route-wire"><i></i></div>
+                <div class="route-node"><svg width="26" height="26"><use href="#icon-cursor"></use></svg><b>your cursor</b></div>
+              </div>
+              <div class="route-cloud"><svg width="26" height="26"><use href="#icon-cloud"></use></svg><b>Voca cloud</b><small>none</small></div>
+            </div>
+
+            <ul class="privacy-chips">
+              <li><b>account</b> none</li>
+              <li><b>telemetry</b> none</li>
+              <li><b>audio on disk</b> not kept, by design</li>
+              <li><b>this website</b> no trackers</li>
             </ul>
-            <a class="button button-primary" href="https://github.com/VocaHQ/vocawin/releases">
-              open GitHub Releases <span aria-hidden="true">↗</span>
-            </a>
-            <p class="status-quiet">
-              <a href="https://github.com/VocaHQ/vocawin/issues">file an issue</a>
-              ·
-              <a href="https://github.com/VocaHQ/vocawin">source</a>
-              ·
-              <a href="https://github.com/VocaHQ/vocawin/releases/tag/nightly">nightly from main</a>
-            </p>
-          </article>
-          <article class="status-card reveal">
-            <p class="tiny-label">known limits</p>
-            <h3>What we will not hide</h3>
-            <ul class="clean-list">
-              <li><span>✓</span> first model download needs a network</li>
-              <li><span>✓</span> elevated windows may block text injection</li>
-              <li><span>✓</span> Windows will likely warn about an unknown publisher</li>
-              <li><span>✓</span> no auto-update, and no signed publisher yet</li>
-              <li><span>✓</span> language coverage follows the selected Whisper model</li>
-            </ul>
-          </article>
+          </div>
         </div>
       </section>
 
       <section class="family-section" id="family" aria-labelledby="family-title">
-        <div class="section-heading reveal">
-          <span class="section-tag">the Voca ecosystem</span>
-          <h2 id="family-title">same privacy bar.<br />different machines.</h2>
-          <p>
-            Start at
-            <a href="https://vocahq.com/">vocahq.com</a>
-            if you want the whole map. Each product keeps its own install path
-            and honest status.
-          </p>
+        <div class="family-head reveal">
+          <h2 id="family-title" class="tiny-label">part of the Voca family</h2>
+          <a class="text-link" href="https://vocahq.com/">vocahq.com <span aria-hidden="true">↗</span></a>
         </div>
-
-        <a class="hq-callout reveal" href="https://vocahq.com/">
-          <img src="assets/brand/voca-logo.svg" alt="" width="48" height="48" />
-          <div>
-            <p class="tiny-label">family home</p>
-            <strong>vocahq.com</strong>
-            <span>Private speech-to-text across the machines you own.</span>
-          </div>
-          <span class="hq-arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <div class="eco-grid">
-          <article class="eco-card reveal">
-            <div class="eco-head">
+        <ul class="family-strip reveal">
+          <li>
+            <a href="https://vocalinux.com/">
               <img src="assets/icons/linux.svg" alt="" width="20" height="20" />
-              <span>Linux</span>
-              <small>available now</small>
-            </div>
-            <h3>VocaLinux</h3>
-            <p>
-              System-wide voice typing for real Linux desktops. On-device
-              speech-to-text on X11 and Wayland.
-            </p>
-            <div class="eco-links">
-              <a href="https://vocalinux.com/">vocalinux.com <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/VocaHQ/vocalinux">source</a>
-            </div>
-          </article>
-
-          <article class="eco-card reveal">
-            <div class="eco-head">
+              <strong>VocaLinux</strong><small>available</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://vocamac.com/">
               <img src="assets/icons/apple.svg" alt="" width="20" height="20" />
-              <span>macOS</span>
-              <small>available now</small>
-            </div>
-            <h3>VocaMac</h3>
-            <p>
-              A native menu bar app for Apple Silicon. Hold a hotkey, speak,
-              and text appears at the cursor through an on-device
-              speech-to-text model.
-            </p>
-            <div class="eco-links">
-              <a href="https://vocamac.com/">vocamac.com <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/VocaHQ/vocamac">source</a>
-            </div>
-          </article>
-
-          <article class="eco-card reveal">
-            <div class="eco-head">
+              <strong>VocaMac</strong><small>available</small>
+            </a>
+          </li>
+          <li class="is-current" aria-current="page">
+            <span>
+              <img src="assets/icons/windows.svg" alt="" width="20" height="20" />
+              <strong>VocaWin</strong><small>beta</small>
+            </span>
+          </li>
+          <li>
+            <a href="https://vocaphone.vocahq.com/" title="Android 13+ beta, iOS 17+ TestFlight capped at 1,000 seats">
               <img src="assets/icons/android.svg" alt="" width="20" height="20" />
-              <span>iPhone + Android</span>
-              <small>android beta / ios testflight</small>
-            </div>
-            <h3>VocaPhone</h3>
-            <p>
-              A private voice keyboard for phones. Android 13+ has a public
-              beta. iPhone is a public TestFlight beta for iOS 17+, capped at
-              1,000 seats, or build from source.
-            </p>
-            <div class="eco-links">
-              <a href="https://vocaphone.vocahq.com/">vocaphone.vocahq.com <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/VocaHQ/vocaphone">source</a>
-            </div>
-          </article>
-
-          <article class="eco-card reveal">
-            <div class="eco-head">
+              <strong>VocaPhone</strong><small>android beta / ios testflight</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://vocagateway.vocahq.com/">
               <img src="assets/icons/server.svg" alt="" width="20" height="20" />
-              <span>infrastructure</span>
-              <small>beta</small>
-            </div>
-            <h3>VocaGateway</h3>
-            <p>
-              Self-hosted shared compute for Voca clients. Pair with a QR
-              code. Use a trusted LAN, a private encrypted network, or HTTPS.
-            </p>
-            <div class="eco-links">
-              <a href="https://vocagateway.vocahq.com/">vocagateway.vocahq.com <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/VocaHQ/vocagateway">source</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="open-source-section" aria-labelledby="open-title">
-        <div class="manifesto-window win-window reveal">
-          <div class="win-bar">
-            <span>the whole point.txt</span>
-            <div class="win-captions">
-              <i class="win-min"></i>
-              <i class="win-max"></i>
-              <i class="win-close"></i>
-            </div>
-          </div>
-          <div class="manifesto-grid">
-            <div class="manifesto-copy">
-              <span class="section-tag">the whole point</span>
-              <h2 id="open-title">Windows should get the same honest deal.</h2>
-              <p>
-                VocaWin is a native Windows app built in the open: tray icon,
-                hotkey, local Whisper model, text at the caret. No Voca
-                account. No hosted speech service. The unsigned beta lives on
-                GitHub Releases. This is still a tester build, not a signed
-                store ship.
-              </p>
-              <a class="text-link" href="https://github.com/VocaHQ/vocawin/releases">
-                download the beta from Releases <span>↗</span>
-              </a>
-            </div>
-            <div class="manifesto-aside" aria-hidden="true">
-              <div class="license-stamp">LICENSE<br /><small>AGPL-3.0-or-later</small></div>
-              <div class="ascii-terminal">
-                <span>$ where does the voice go?</span>
-                <strong>this PC.</strong>
-                <i>█</i>
-              </div>
-            </div>
-          </div>
-        </div>
+              <strong>VocaGateway</strong><small>beta</small>
+            </a>
+          </li>
+        </ul>
       </section>
 
       <section class="faq-section" id="questions" aria-labelledby="questions-title">
         <div class="faq-heading reveal">
-          <span class="section-tag">questions, answered</span>
+          <span class="section-tag">questions</span>
           <h2 id="questions-title">the useful bits.</h2>
         </div>
         <div class="faq-list reveal">
           <details open>
-            <summary>Can I install VocaWin today?<span aria-hidden="true">＋</span></summary>
+            <summary>Is the warning safe to click past?<span aria-hidden="true">＋</span></summary>
             <p>
-              Yes. An unsigned beta is on
-              <a href="https://github.com/VocaHQ/vocawin/releases">GitHub Releases</a>.
-              Windows will likely warn that the publisher is unknown. That is
-              SmartScreen doing its job. More info, then Run anyway if you
-              trust the file. This is not a Microsoft Store listing and not a
-              signed public release. Read
-              <a href="https://github.com/VocaHQ/vocawin/blob/main/docs/setup.md">the setup guide</a>
-              first, and
-              <a href="https://github.com/VocaHQ/vocawin/issues">file an issue</a>
-              if something breaks.
-            </p>
-          </details>
-          <details>
-            <summary>Is there a nightly?<span aria-hidden="true">＋</span></summary>
-            <p>
-              Yes. A moving unsigned build from
-              <code>main</code> is on the
-              <a href="https://github.com/VocaHQ/vocawin/releases/tag/nightly">nightly</a>
-              GitHub Release. Same SmartScreen story as the tagged builds.
-              Prefer the latest tagged Release if you want the last cut we
-              named. Nightly is for testers who want today's tree.
+              It's SmartScreen flagging a file with no signed publisher. If you
+              trust the download from
+              <a href="https://github.com/VocaHQ/vocawin/releases">GitHub Releases</a>,
+              click More info, then Run anyway. It isn't a Store or signed
+              release yet.
             </p>
           </details>
           <details>
             <summary>Does my voice stay on this PC?<span aria-hidden="true">＋</span></summary>
             <p>
-              That is the design. After a Whisper model is downloaded, recording
-              and speech-to-text run on this Windows machine. No Voca cloud, no
-              Voca account, no hosted speech API. The first model download does
-              need a network. The build is unsigned and tester-only.
+              That's the design, once a model is downloaded.
+              VocaWin does not offer a gateway mode today. Other Voca apps can use
+              <a href="https://github.com/VocaHQ/vocagateway">VocaGateway</a>,
+              but gateway mode is not on-device: audio goes to the host you
+              chose.
             </p>
           </details>
           <details>
-            <summary>Do I need VocaGateway?<span aria-hidden="true">＋</span></summary>
+            <summary>Which languages work?<span aria-hidden="true">＋</span></summary>
             <p>
-              Not for VocaWin. VocaWin is an on-device Windows app. VocaGateway
-              is optional self-hosted infrastructure for other Voca clients.
-              Gateway mode is not on-device: configured audio travels to the
-              host you chose.
-            </p>
-          </details>
-          <details>
-            <summary>What is VocaHQ?<span aria-hidden="true">＋</span></summary>
-            <p>
-              VocaHQ is the family home for VocaLinux, VocaMac, VocaWin,
-              VocaPhone, and VocaGateway. The directory, privacy paths, and
-              project status live on
-              <a href="https://vocahq.com/">vocahq.com</a>.
-            </p>
-          </details>
-          <details>
-            <summary>What hotkey will it use?<span aria-hidden="true">＋</span></summary>
-            <p>
-              The beta defaults to Right Alt for push-to-talk, with an
-              optional double-tap toggle. You can change the hotkey in Settings.
-              That default can still move.
-            </p>
-          </details>
-          <details>
-            <summary>Which languages will it support?<span aria-hidden="true">＋</span></summary>
-            <p>
-              Support follows the Whisper model you download. The first-run
-              default is the small English <code>tiny.en</code> model, with
-              language set to automatic. We list only what the selected model
-              can actually transcribe.
+              Whatever the model you pick supports. The default is the small
+              English <code>tiny.en</code>.
             </p>
           </details>
           <details>
             <summary>Is it free and open source?<span aria-hidden="true">＋</span></summary>
-            <p>
-              Yes. The repository is licensed under AGPL-3.0-or-later, stays
-              free, and does not require a Voca account. Sibling Voca apps
-              also use AGPL-3.0.
-            </p>
+            <p>Yes. AGPL-3.0-or-later, and no Voca account.</p>
           </details>
-        </div>
-      </section>
-
-      <section class="close-section dot-field" id="follow" aria-labelledby="follow-title">
-        <div class="close-copy reveal">
-          <img src="assets/brand/voca-logo.svg" alt="" width="88" height="88" />
-          <p class="eyebrow">unsigned beta</p>
-          <h2 id="follow-title">try Windows if you<br />want the rough cut.</h2>
-          <p>
-            Grab the beta from GitHub Releases if you want to poke at this PC.
-            If you need a quieter desk, start at vocahq.com and pick a machine
-            that already ships.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/VocaHQ/vocawin/releases">
-              download the beta <span>↗</span>
-            </a>
-            <a class="button button-secondary" href="https://github.com/VocaHQ/vocawin/issues">
-              file an issue <span>↗</span>
-            </a>
-          </div>
         </div>
       </section>
     </main>
@@ -844,8 +549,8 @@
         <div>
           <p>product</p>
           <a href="#how">how it works</a>
+          <a href="#install">install</a>
           <a href="#privacy">privacy</a>
-          <a href="#status">availability</a>
           <a href="https://github.com/VocaHQ/vocawin/releases">Releases</a>
           <a href="https://github.com/VocaHQ/vocawin/releases/tag/nightly">Nightly</a>
           <a href="https://github.com/VocaHQ/vocawin">GitHub</a>

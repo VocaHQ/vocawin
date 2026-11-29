@@ -86,24 +86,154 @@ if (reduceMotion.matches || !("IntersectionObserver" in window)) {
   }, 900);
 }
 
+// Motion: hero scene, in-view loops, install frames.
+// Base markup and CSS are the final frame, so no-JS and reduced-motion
+// visitors see the finished state. The Pause motion button freezes it all.
+const root = document.documentElement;
+const motionToggle = document.querySelector("[data-motion-toggle]");
+const motionLabel = document.querySelector("[data-motion-label]");
+let motionPaused = false;
+
+const canAnimate = () => !reduceMotion.matches && !motionPaused && !document.hidden;
+
+const demo = document.querySelector("[data-demo]");
 const demoCopy = document.querySelector("[data-demo-copy]");
+const demoState = document.querySelector("[data-demo-state]");
 const phrases = [
   "Ship the notes after lunch and move the review to Thursday.",
   "Leave the draft in the shared folder when you are done.",
   "Ping the room if the build is still running at six.",
 ];
+const stateLabels = {
+  ready: "ready",
+  listening: "listening…",
+  transcribing: "transcribing",
+  typing: "typing",
+  done: "text inserted",
+};
 
-if (demoCopy && !reduceMotion.matches) {
-  let phraseIndex = 0;
-  window.setInterval(() => {
-    phraseIndex = (phraseIndex + 1) % phrases.length;
-    demoCopy.classList.add("is-changing");
-    window.setTimeout(() => {
-      demoCopy.textContent = phrases[phraseIndex];
-      demoCopy.classList.remove("is-changing");
-    }, 180);
-  }, 4_600);
+let demoTimer = 0;
+let demoInView = false;
+let phraseIndex = 0;
+
+function setPhase(phase) {
+  if (!demo) return;
+  demo.dataset.phase = phase === "typing" ? "done" : phase;
+  if (demoState) demoState.textContent = stateLabels[phase];
 }
+
+function showFinalFrame() {
+  window.clearTimeout(demoTimer);
+  setPhase("done");
+  if (demoCopy) demoCopy.textContent = phrases[phraseIndex];
+}
+
+function runScene() {
+  window.clearTimeout(demoTimer);
+  if (!demo || !demoCopy || !canAnimate() || !demoInView) return;
+  const phrase = phrases[phraseIndex];
+  const steps = [
+    ["ready", 900, () => { demoCopy.textContent = ""; }],
+    ["listening", 2200],
+    ["transcribing", 700],
+  ];
+  let step = 0;
+  const next = () => {
+    if (!canAnimate()) return showFinalFrame();
+    if (step < steps.length) {
+      const [phase, wait, before] = steps[step++];
+      if (before) before();
+      setPhase(phase);
+      demoTimer = window.setTimeout(next, wait);
+      return;
+    }
+    setPhase("typing");
+    let typed = 0;
+    const type = () => {
+      if (!canAnimate()) return showFinalFrame();
+      typed += 1;
+      demoCopy.textContent = phrase.slice(0, typed);
+      if (typed < phrase.length) {
+        demoTimer = window.setTimeout(type, 32);
+      } else {
+        setPhase("done");
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        demoTimer = window.setTimeout(runScene, 2600);
+      }
+    };
+    type();
+  };
+  next();
+}
+
+const animated = document.querySelectorAll("[data-animate]");
+const installFrames = document.querySelector("[data-install-frames]");
+let installTimer = 0;
+let installInView = false;
+
+function cycleInstall() {
+  window.clearInterval(installTimer);
+  if (!installFrames) return;
+  if (!canAnimate() || !installInView) {
+    delete installFrames.dataset.active;
+    return;
+  }
+  let active = 1;
+  installFrames.dataset.active = String(active);
+  installTimer = window.setInterval(() => {
+    active = (active % 3) + 1;
+    installFrames.dataset.active = String(active);
+  }, 1800);
+}
+
+function refreshMotion() {
+  root.classList.toggle("motion-paused", motionPaused);
+  animated.forEach((node) => {
+    node.classList.toggle("is-playing", canAnimate() && node.dataset.inView === "true");
+  });
+  if (canAnimate()) {
+    runScene();
+  } else {
+    showFinalFrame();
+  }
+  cycleInstall();
+}
+
+if (!reduceMotion.matches && "IntersectionObserver" in window) {
+  if (motionToggle) motionToggle.hidden = false;
+
+  const viewObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.target === demo) {
+          const wasInView = demoInView;
+          demoInView = entry.isIntersecting;
+          if (demoInView && !wasInView) runScene();
+          if (!demoInView) showFinalFrame();
+        } else if (entry.target === installFrames) {
+          installInView = entry.isIntersecting;
+          cycleInstall();
+        } else {
+          entry.target.dataset.inView = String(entry.isIntersecting);
+          entry.target.classList.toggle("is-playing", entry.isIntersecting && canAnimate());
+        }
+      });
+    },
+    { threshold: 0.25 },
+  );
+
+  [demo, installFrames, ...animated].forEach((node) => node && viewObserver.observe(node));
+
+  document.addEventListener("visibilitychange", refreshMotion);
+  reduceMotion.addEventListener?.("change", refreshMotion);
+}
+
+motionToggle?.addEventListener("click", () => {
+  motionPaused = !motionPaused;
+  motionToggle.setAttribute("aria-pressed", String(motionPaused));
+  if (motionLabel) motionLabel.textContent = motionPaused ? "Play motion" : "Pause motion";
+  refreshMotion();
+});
 
 const faqItems = document.querySelectorAll(".faq-list details");
 faqItems.forEach((detail) => {

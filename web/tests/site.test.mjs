@@ -53,8 +53,8 @@ test("unsigned beta download is explicit and not oversold", () => {
   assert.match(html, /SmartScreen|publisher is unknown/i);
   assert.match(html, /More info, then Run anyway/i);
   assert.match(html, /\bbeta\b/i);
-  assert.match(html, /Windows · beta/);
-  assert.match(html, /gateway · beta/);
+  assert.match(html, /<strong>VocaWin<\/strong><small>beta<\/small>/);
+  assert.match(html, /<strong>VocaGateway<\/strong><small>beta<\/small>/);
   assert.doesNotMatch(html, /gateway · early/);
   assert.doesNotMatch(html, /Treat it as\s+early/i);
   assert.doesNotMatch(html, /Treat the beta as early/i);
@@ -110,30 +110,48 @@ test("family cards match PRODUCT.md phone and gateway status", () => {
   assert.match(html, /href="https:\/\/vocagateway\.vocahq\.com\/"/);
   assert.match(html, /href="https:\/\/github\.com\/VocaHQ\/vocagateway"/);
   assert.match(html, /href="https:\/\/vocaphone\.vocahq\.com\/"/);
-  assert.match(html, /href="https:\/\/github\.com\/VocaHQ\/vocaphone"/);
   assert.match(html, /TestFlight/);
   assert.match(html, /1,000\s+seats/);
   assert.match(html, /Android 13\+/);
   assert.match(html, /iOS 17\+/);
-  assert.match(html, /phone · android beta \/ ios testflight/);
   assert.match(html, /<small>android beta \/ ios testflight<\/small>/);
   assert.match(html, /<small>beta<\/small>/);
   assert.doesNotMatch(html, /<small>early<\/small>/);
   assert.doesNotMatch(html, /iPhone currently needs an iOS 17\+ source build/);
   assert.doesNotMatch(html, /beta \/ source build/);
   assert.doesNotMatch(html, /phone · beta \/ source</);
-  const gatewayCard = html.slice(html.indexOf("<h3>VocaGateway</h3>"));
+  const strip = html.slice(html.indexOf('class="family-strip'));
   assert.ok(
-    gatewayCard.indexOf("vocagateway.vocahq.com") <
-      gatewayCard.indexOf("github.com/VocaHQ/vocagateway"),
+    strip.indexOf("vocagateway.vocahq.com") < strip.indexOf("github.com/VocaHQ/vocagateway"),
     "VocaGateway site link should come before source",
   );
 });
 
 test("decorative mockups stay out of the heading outline", () => {
-  assert.match(html, /Standup notes/);
-  assert.doesNotMatch(html, /<h[1-6][^>]*>\s*Standup notes\s*<\/h[1-6]>/);
+  assert.match(html, /notes\.txt - Notepad/);
+  assert.match(html, /Windows protected your PC/);
+  assert.doesNotMatch(html, /<h[1-6][^>]*>\s*Windows protected your PC\s*<\/h[1-6]>/);
   assert.doesNotMatch(html, /<h4\b/);
+});
+
+test("animated demo is labelled, pausable, and has a static fallback", () => {
+  assert.match(html, /Animated illustration, not a screenshot\./);
+  assert.match(html, /data-demo data-phase="done" role="img" aria-label="Animated illustration:/);
+  assert.match(html, /data-motion-toggle hidden/);
+  assert.match(html, /data-install-frames/);
+  assert.match(script, /motion-paused/);
+  assert.match(script, /visibilitychange/);
+  assert.match(css, /\.motion-paused \*/);
+  assert.match(css, /\.is-playing \.big-wave i \{\s*animation/);
+});
+
+test("home page stays short", () => {
+  const body = html
+    .slice(html.indexOf("<main"), html.indexOf("</main>"))
+    .replace(/<svg[\s\S]*?<\/svg>/g, " ")
+    .replace(/<[^>]+>/g, " ");
+  const words = body.split(/\s+/).filter(Boolean).length;
+  assert.ok(words < 600, `main content has ${words} words`);
 });
 
 test("sticky header leaves room for in-page headings", () => {
@@ -153,13 +171,13 @@ test("Windows chrome is used instead of macOS traffic lights", () => {
 test("reading sections share a centered measure", () => {
   assert.match(css, /--measure:\s*1180px/);
   assert.match(css, /width:\s*min\(100%,\s*var\(--measure\)\)/);
-  assert.match(css, /\.story-shell > \*,/);
+  assert.match(css, /\.how-section > \*,/);
+  assert.match(css, /\.install-section > \*,/);
 });
 
-test("manifesto window keeps the title bar full width", () => {
-  assert.match(html, /class="manifesto-grid"/);
-  assert.match(css, /\.privacy-grid,\s*\n\s*\.manifesto-grid\s*\{/);
-  assert.doesNotMatch(css, /\.privacy-grid,\s*\n\s*\.manifesto-window\s*\{/);
+test("privacy window keeps the title bar full width", () => {
+  assert.match(html, /class="privacy-window win-window[^"]*"[\s\S]*?class="win-bar"[\s\S]*?class="privacy-body"/);
+  assert.match(css, /\.privacy-body \{\s*display: grid;/);
 });
 
 test("all local image assets exist", () => {
