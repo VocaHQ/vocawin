@@ -1,0 +1,61 @@
+# Dependabot version updates for VocaWin.
+#
+# Security updates are configured in the repository settings
+# (Vulnerability alerts / Dependabot security updates) and are not limited
+# by this file. The dependency PRs that exist today (#83/#93 npm, #84/#92
+# cargo) come from those security-update settings, which is why there was
+# no dependabot.yml before: this file adds scheduled *version* updates on
+# top. Keep both on; security updates are how the current Cargo audit
+# findings (20 RUSTSEC advisories, Dec 2026) get individual fix PRs, and
+# they bypass the cooldown below.
+version: 2
+updates:
+  # npm: root package.json. The only production dependency is
+  # @tauri-apps/api; vite/typescript/@tauri-apps/cli and their transitives
+  # are dev-only. Patch/minor bumps confined to package.json/
+  # package-lock.json that do not touch @tauri-apps/api are factory
+  # green-lane candidates (dry-run today, see automation-policy.yml);
+  # @tauri-apps/api bumps and majors are yellow. The factory poster
+  # re-labels at runtime, so the factory:green label here is the expected
+  # lane for the common case, not the final word.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Let a new release age a week before proposing it, so a compromised or
+    # yanked release is usually caught before it reaches a PR.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      npm-dev:
+        patterns: ["*"]
+    labels:
+      - dependencies
+      - factory:green
+    commit-message:
+      prefix: build
+      include: scope
+
+  # Cargo: src-tauri/Cargo.toml + Cargo.lock. These are production
+  # dependencies (the Tauri app itself), and `cargo audit` is red on main
+  # today, so every cargo bump is factory yellow at best until the audit
+  # is green on main (see automation-policy.yml). Deliberately ungrouped:
+  # while the audit is red, each advisory fix should be reviewable on its
+  # own. ort is an exact pin ("=2.0.0-rc.12", matching transcribe-rs) and
+  # is ignored here; bumps to it are manual, deliberate PRs only.
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - factory:yellow
+    ignore:
+      - dependency-name: "ort"
+    commit-message:
+      prefix: build
+      include: scope

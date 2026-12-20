@@ -1,0 +1,127 @@
+# Software factory policy for VocaWin.
+#
+# This file is the security boundary for automated PR handling. The classifier
+# (.github/scripts/factory-classify.py) and the factory workflow
+# (.github/workflows/factory.yml) implement exactly what is declared here, and
+# changes to this file require code-owner review (see .github/CODEOWNERS).
+#
+# Modes:
+#   dry-run   Classifier labels/comments Dependabot PRs with a lane decision
+#             and merges nothing. The factory starts here.
+#   assisted  Green-lane PRs still need a maintainer approval; on approval the
+#             factory enables GitHub auto-merge so the merge queue merges them
+#             once every required check is green.
+#   auto      Green-lane PRs merge without a human approval, via a dedicated
+#             factory bot identity. Not enabled until dry-run/assisted soak
+#             data shows a month with no false-green decisions or reverts.
+#
+# Change `mode` only in a reviewed PR, one step at a time.
+version: 1
+mode: dry-run
+
+# Only machine-authored PRs are ever classified. Human/contributor PRs are
+# ignored by the factory and always get normal human review.
+trusted_authors:
+  - "dependabot[bot]"
+
+# Dependency releases must age before Dependabot even proposes them
+# (cooldown in dependabot.yml). The classifier does not re-check age; the
+# cooldown supplies it.
+cooldown_days: 7
+
+# Dependencies whose pins are deliberate (src-tauri/Cargo.toml: ort is an exact
+# "=2.0.0-rc.12" pin, kept at the same ONNX Runtime version as transcribe-rs;
+# moving it moves both the DirectML runtime and the models that run on it).
+# Any PR touching one of these is red-lane: manual, deliberate bumps only.
+manual_dependencies:
+  - "ort"
+
+lanes:
+  # Fully automatable once the mode is armed, and only this lane: npm patch/
+  # minor bumps confined to package.json/package-lock.json that do not touch a
+  # production dependency. Today the only production npm dependency is
+  # @tauri-apps/api (the runtime bridge the UI calls); everything else in the
+  # lockfile is dev-only tooling (vite, typescript, @tauri-apps/cli and their
+  # transitives such as source-map-js, which never ships in the app bundle
+  # beyond what Vite emits). Bumps of @tauri-apps/api are yellow, see
+  # excluded_dependencies below. Majors and unknown update types are yellow.
+  green:
+    ecosystems:
+      - npm
+    allowed_files:
+      npm:
+        - "package.json"
+        - "package-lock.json"
+    # Production npm dependencies that must never go green. A bump touching
+    # one of these is yellow (maintainer looks first), never red.
+    excluded_dependencies:
+      npm:
+        - "@tauri-apps/api"
+  # A human looks, then the factory may merge: every other dependency bump,
+  # including ALL cargo bumps for now.
+  #
+  # Cargo is yellow at best until the audit is green on main. As of
+  # Dec 2026, `cargo audit` on main's src-tauri/Cargo.lock reports 20 RUSTSEC
+  # advisories and the "audit" check is red on main and on every cargo PR
+  # (#84, #92, ...). These are production Tauri/Rust dependencies (the app
+  # binary itself: audio capture, ONNX/DirectML, WASAPI, reqwest/rustls), not
+  # dev tooling, so a lockfile-only bump still needs a maintainer to confirm
+  # it does not regress transcription, injection, or the installer build.
+  # Cargo may be reconsidered for green lane only in a reviewed policy change
+  # after "audit" is green on main and has stayed green; the classifier
+  # hard-codes cargo to yellow in the meantime. Fixes to the audit findings
+  # themselves are exactly these yellow bumps, reviewed one by one.
+  yellow:
+    ecosystems:
+      - cargo
+    default: true # anything unrecognised falls here, never to green
+  # Never automatic, always a deliberate human PR: application sources, the
+  # Rust/Tauri surface (except src-tauri/Cargo.lock, which is yellow under the
+  # cargo rule above), the installer/signing surface, release workflows, and
+  # the factory machinery itself. src-tauri/Cargo.toml is red because editing
+  # the manifest (version constraints, features, target-specific deps such as
+  # the Windows Vulkan/DirectML graph) is a deliberate change, not a lockfile
+  # refresh; Dependabot manifest edits therefore get a human PR, while
+  # lockfile-only cargo bumps are yellow.
+  red:
+    paths:
+      - "src/**"
+      - "src-tauri/src/**"
+      - "src-tauri/capabilities/**"
+      - "src-tauri/icons/**"
+      - "src-tauri/windows/**"
+      - "src-tauri/build.rs"
+      - "src-tauri/Cargo.toml"
+      - "src-tauri/tauri.conf.json"
+      - ".github/automation-policy.yml"
+      - ".github/scripts/**"
+      - ".github/workflows/factory.yml"
+      - ".github/workflows/factory-post.yml"
+      - ".github/workflows/windows-ci.yml"
+      - ".github/workflows/windows-alpha-release.yml"
+      - ".github/workflows/nightly.yml"
+      - ".github/workflows/cargo-audit.yml"
+      - ".github/workflows/deploy-pages.yml"
+      - ".github/CODEOWNERS"
+      - ".github/dependabot.yml"
+
+# Checks that must be green before any lane may merge (enforced by the
+# branch ruleset + native auto-merge/merge queue, recorded here so the
+# policy, the ruleset, and reviewers all read the same list). Contexts are
+# the actual job names on recent PRs: "Build and test on Windows" is the
+# test job in windows-ci.yml (npm build + cargo test on windows-latest);
+# "audit" is the cargo-audit.yml job (cargo audit on src-tauri/Cargo.lock).
+#
+# NOT YET REQUIRED IN THE RULESET (the main ruleset today requires no status
+# checks). Two caveats before turning these on, both covered in the rollout
+# PR's proposed-settings section:
+#   1. "audit" is currently red on main (20 RUSTSEC advisories, Dec 2026), so
+#      requiring it would block every PR until main's lockfile is fixed.
+#   2. "audit" only triggers on Cargo.toml/Cargo.lock paths, and the Windows
+#      test job only runs when source files change (docs-only PRs skip it);
+#      a required check that never reports leaves a PR pending forever.
+#      Fix the reporting (always-run aggregate jobs) in the same change that
+#      turns these on.
+required_checks:
+  - "Build and test on Windows"
+  - "audit"

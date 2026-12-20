@@ -1,0 +1,28 @@
+# Code owners for VocaWin.
+#
+# Sensitive surface: anything that can change what ships, who can merge, or
+# how the factory decides. Keep this list short and owner-only; the branch
+# ruleset pairs with it (code-owner review + required checks on main).
+
+# Factory machinery: policy, classifier, workflow, and this file.
+.github/automation-policy.yml        @jatinkrmalik @Mr-Sunglasses
+.github/workflows/factory.yml        @jatinkrmalik @Mr-Sunglasses
+.github/workflows/factory-post.yml   @jatinkrmalik @Mr-Sunglasses
+.github/scripts/factory-classify.py  @jatinkrmalik @Mr-Sunglasses
+.github/CODEOWNERS                   @jatinkrmalik @Mr-Sunglasses
+
+# CI/CD, release, and dependency intake.
+.github/workflows/**                 @jatinkrmalik @Mr-Sunglasses
+.github/dependabot.yml               @jatinkrmalik @Mr-Sunglasses
+
+# Rust/Tauri surface, signing/installer surface, and the Cargo manifest.
+# Cargo.lock is deliberately not code-owned here: lockfile-only bumps are
+# factory yellow-lane (maintainer approval), while Cargo.toml edits are
+# red-lane (see .github/automation-policy.yml).
+src-tauri/Cargo.toml                 @jatinkrmalik @Mr-Sunglasses
+src-tauri/tauri.conf.json            @jatinkrmalik @Mr-Sunglasses
+src-tauri/build.rs                   @jatinkrmalik @Mr-Sunglasses
+src-tauri/capabilities/**            @jatinkrmalik @Mr-Sunglasses
+src-tauri/src/**                     @jatinkrmalik @Mr-Sunglasses
+src-tauri/windows/**                 @jatinkrmalik @Mr-Sunglasses
+src-tauri/icons/**                   @jatinkrmalik @Mr-Sunglasses
